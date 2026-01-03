@@ -1,0 +1,243 @@
+$primary-color: #F2F4F5;       // Fondo general (en lugar de blanco)
+$secondary-color: #D1DCE2;     // Fondos de tarjetas o secciones suaves
+$tertiary-color: #5a7996;      // Nav, Footer o acentos oscuros
+$quaternary-color: #5E7D73;    // Botones y elementos de acción (Verde Frío)
+$primary-text-color: #1A1C1E;  // Texto oscuro
+$accent-text-color: #4A6572;
+$font-stack: 'IBM Plex Sans', sans-serif;
+$paragraph-size: 1.5em;
+
+
+@mixin flexCenter($direction,$content,$align){
+	display: flex;
+	flex-direction: $direction;
+	justify-content: $content;
+	align-items: $align;
+}
+
+@mixin buttonStyle{
+	button{
+		background: none;
+		border-style: none;
+	}
+}
+
+
+body{
+	margin:0px;
+	padding:0px;
+	background-color: $primary-color;
+	font-family: $font-stack;
+}
+
+nav{
+	width: auto;
+	@include flexCenter(row, space-between ,center);
+	color: $primary-text-color;
+	padding: 15px;
+	p{
+		font-size: $paragraph-size;
+		padding-left: 30px;
+	}
+	.icons{
+		display: flex;
+		gap: 15px;
+		@include buttonStyle;
+	}
+}
+
+article{
+	width: auto;
+	color:$primary-text-color;
+	@include flexCenter(row,space-between, center);
+	padding-left: 45px;
+	padding-right: 45px;
+	padding-top: 70px;
+	.impact-section{
+		@include flexCenter(column,space-evenly,flex-start);
+		padding-top:50px;
+		gap: 25px;
+	}
+	h1{
+		font-size: 3em;
+		padding: 0px;
+		margin: 0px;
+	}
+	p{
+		font-size:$paragraph-size;
+	}
+	@include buttonStyle;
+	button{
+		width: 12vw;
+		padding: 20px;
+		background-color: $quaternary-color;
+		border-radius: 35px;
+		color: white;
+		font-size: 1em;
+		&:hover{
+			transform: scale(1.1);
+		}
+	}
+	img{
+		width: 25vw;
+		border-radius: 19px;
+	}
+}
+
+section{
+	width: auto;
+	height: auto;
+	padding: 60px;
+	h2{
+		color: $primary-text-color;
+		font-size: 2em;
+	}
+	.healthcare{
+		padding-bottom: 60px;
+		h2{
+			font-weight: 300;
+			padding-bottom: 60px;
+		}
+		.card-section {
+    width: 100%; // Cambiado de auto a 100%
+    height: auto;
+    @include flexCenter(row, center, stretch); // 'stretch' ayuda a que las cards midan lo mismo
+    flex-wrap: wrap;
+    gap: 20px; // Un gap mucho más razonable y manejable
+}
+
+.product-card {
+    // Usamos 'min-width' y 'flex-basis' en lugar de 'vw'
+    flex: 1 1 250px; // Crece, se encoge y su base ideal son 250px
+    max-width: 300px; // Para que no se estiren demasiado en pantallas grandes
+    min-height: 400px; // Altura mínima para que quepa el texto, evitamos 'vh'
+    background-color: $secondary-color;
+    color: $primary-text-color;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+
+    .product-image {
+        width: 100%;
+        height: 200px; // Altura fija para la imagen para mantener consistencia
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+    }
+		}
+	}}
+
+h3 {
+        margin: 15px 0 10px 0;
+        font-size: 1.2rem;
+    }
+
+    p {
+        font-size: 1rem;
+        line-height: 1.4;
+        // Esto evita que el texto se salga si es muy largo
+        overflow: hidden; 
+    }
+
+
+// Media Query para pantallas pequeñas (móviles)
+@media (max-width: 600px) {
+    .card-section {
+        column-gap: 10px; // Reducimos el espacio al mínimo en móviles
+    }
+    .product-card {
+        flex: 1 1 100%; // En móviles muy pequeños, que ocupen todo el ancho
+        max-width: 100%;
+    }
+}
+
+
+    
+	.furniture{
+		@extend .healthcare;
+		.product-card{
+			background-color: $tertiary-color;
+			color:white;
+		}
+	}
+
+
+.about-us{
+	padding-bottom: 60px;
+	h2{
+		font-weight: bold;
+		padding-bottom: 60px;
+	}
+	.mission-section{
+		@include flexCenter(row,space-evenly,center);
+		.earth{
+			$text-color: #E86424;
+			width: 30vw;
+			display:flex;
+			gap:40px;
+			color: $text-color;
+			img{
+				object-fit: contain;
+				
+			}
+			p{
+				text-align: center;
+				font-size: $paragraph-size;
+			}
+		}
+	}
+	.innovation{
+		@extend .earth;
+	}
+}
+.gallery{
+	h2{
+		font-weight: bold;
+		padding-bottom: 60px;
+	}
+	.gallery-images{
+		@include flexCenter(row, space-between ,center);
+		img{
+			width: 28vw;
+			height: 45vh;
+			object-fit: cover;
+			object-position: 5px 35%;
+			border-radius: 16px;
+			&:hover{
+				transform: scale(1.1);
+			}
+		}
+
+	}
+}
+.location{
+	$text-color: #E86424;
+	color: $text-color;
+	h2{
+		padding-bottom: 60px;
+		padding-top: 60px;
+	}
+	.map{
+		@include flexCenter(row, center ,center);
+		padding-bottom: 50px;
+	}
+	h3,p{
+		font-size: $paragraph-size;
+	}
+}
+footer{
+	background-color: $quaternary-color;
+	width: 100%;
+	height: auto;
+	padding:40px;
+	color:white;
+	.social-media{
+		@include flexCenter(row,center,center);
+		gap:40px;
+		padding-bottom: 40px;
+	}
+}
